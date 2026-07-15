@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #0A0A0B;
+  --color-foreground: #FFFFFF;
+  
+  --color-bg-900: #0A0A0B;
+  --color-bg-800: #111113;
+  --color-surface: #17171A;
+  --color-stroke: #2A2A2E;
+  
+  --color-red-primary: #E01020;
+  --color-red-glow: #FF2233;
+  --color-red-deep: #8A0A14;
+  
+  --color-text-hi: #FFFFFF;
+  --color-text-mid: #A0A0A6;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-display);
+
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 15px var(--color-red-glow); }
+  50% { opacity: .5; box-shadow: 0 0 5px var(--color-red-glow); }
+}
+
+:root {
+  --background: #0A0A0B;
+  --foreground: #FFFFFF;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stroke);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-red-primary);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-stroke);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(224, 16, 32, 0.5); /* red-primary */
+  box-shadow: 0 10px 30px -10px rgba(255, 34, 51, 0.15); /* red-glow */
+  transform: translateY(-4px);
 }
